@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>B.A.L.M Global | Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root{
+      --sp-bg: #f7f3ff;
+      --sp-surface: #ffffff;
+      --sp-surface-soft: #fbf9ff;
+      --sp-text: #171325;
+      --sp-text-soft: #6a647a;
+      --sp-line: rgba(85, 60, 140, 0.12);
+      --sp-primary: #6f38ff;
+      --sp-primary-dark: #5526d6;
+      --sp-secondary: #ff4fa3;
+      --sp-dark: #120d22;
+      --sp-dark-soft: #1c1433;
+      --sp-shadow: 0 20px 60px rgba(31, 17, 65, 0.12);
+      --sp-radius-xl: 32px;
+      --sp-radius-lg: 24px;
+      --sp-radius-md: 18px;
+      --sp-container: 1200px;
+      --sp-header-height: 80px;
+    }
+
+    *{
+      box-sizing: border-box;
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+    body{
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--sp-text);
+      background: var(--sp-bg);
+    }
+
+    img{
+      max-width: 100%;
+      display: block;
+    }
+
+    a{
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container{
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header{
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-wrap{
+      height: var(--sp-header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand{
+      display: flex;
+      align-items: center;
+    }
+
+    .brand__logo{
+      height: 44px;
+      width: auto;
+    }
+
+    .nav{
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav__link{
+      position: relative;
+      padding: 8px 2px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .nav__link::after{
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sp-primary), var(--sp-secondary));
+      transition: width 0.2s ease;
+    }
+
+    .nav__link:hover::after,
+    .nav__link[aria-current="page"]::after{
+      width: 100%;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 0;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover{
+      transform: translateY(-2px);
+    }
+
+    .btn--pill{
+      border-radius: 999px;
+    }
+
+    .btn--nav,
+    .btn--header-call{
+      background: linear-gradient(90deg, var(--sp-primary), var(--sp-secondary));
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(111, 56, 255, 0.22);
+      font-size: 15px;
+      min-height: 48px;
+      padding: 0 20px;
+    }
+
+    .nav-toggle{
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-toggle span{
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #0f172a;
+      border-radius: 999px;
+    }
+
+    .about-banner{
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 96px 0 110px;
+      background:
+        linear-gradient(rgba(7, 20, 45, 0.60), rgba(7, 20, 45, 0.68)),
+        url("/assets/community-hero.jpg") center center / cover no-repeat;
+    }
+
+    .about-banner::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 48%);
+    }
+
+    .about-banner__inner{
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 28px;
+      text-align: center;
+      border-radius: 24px;
+      background: rgba(9, 18, 36, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .about-banner__title{
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .about-banner__grad{
+      background: linear-gradient(90deg, #8d26ff 0%, #b526e0 48%, #ff4aa5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .about-banner__subtitle{
+      max-width: 760px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.92);
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .services-premium{
+      background:
+        radial-gradient(circle at top left, rgba(111, 56, 255, 0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(255, 79, 163, 0.10), transparent 24%),
+        var(--sp-bg);
+      color: var(--sp-text);
+      padding-bottom: 96px;
+    }
+
+    .sp-container{
+      width: min(calc(100% - 32px), var(--sp-container));
+      margin-inline: auto;
+    }
+
+    .sp-eyebrow{
+      margin: 0 0 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sp-primary);
+    }
+
+    .sp-btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+    .sp-btn:hover{
+      transform: translateY(-2px);
+    }
+
+    .sp-btn--primary{
+      background: linear-gradient(135deg, var(--sp-primary), var(--sp-secondary));
+      color: #fff;
+      box-shadow: 0 16px 40px rgba(111, 56, 255, 0.24);
+    }
+
+    .sp-btn--primary:hover{
+      box-shadow: 0 24px 48px rgba(111, 56, 255, 0.28);
+    }
+
+    .sp-btn--secondary,
+    .sp-btn--ghost{
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--sp-text);
+      border: 1px solid var(--sp-line);
+    }
+
+    .sp-btn--secondary:hover,
+    .sp-btn--ghost:hover{
+      background: #fff;
+    }
+
+    .sp-hero{
+      padding: 88px 0 48px;
+    }
+
+    .sp-hero__grid{
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .sp-hero__title{
+      margin: 0;
+      font-size: clamp(2.4rem, 4.8vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      max-width: 13ch;
+    }
+
+    .sp-hero__text{
+      max-width: 64ch;
+      margin: 22px 0 0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--sp-text-soft);
+    }
+
+    .sp-hero__actions,
+    .sp-service-actions,
+    .sp-cta-card__actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .sp-trust-list{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0;
+      margin: 28px 0 0;
+      list-style: none;
+    }
+
+    .sp-trust-list li{
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(111, 56, 255, 0.08);
+      border: 1px solid rgba(111, 56, 255, 0.12);
+      font-weight: 600;
+    }
+
+    .sp-panel-card{
+      height: 100%;
+      padding: 28px;
+      border-radius: var(--sp-radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.84));
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--sp-shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .sp-panel-card__label{
+      margin: 0 0 18px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sp-primary);
+    }
+
+    .sp-panel-stat{
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px 0;
+      border-top: 1px solid var(--sp-line);
+    }
+
+    .sp-panel-stat:first-of-type{
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .sp-panel-stat__number{
+      display: inline-grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(111, 56, 255, 0.14), rgba(255, 79, 163, 0.14));
+      color: var(--sp-primary);
+      font-weight: 800;
+    }
+
+    .sp-panel-stat strong{
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .sp-panel-stat p{
+      margin: 0;
+      color: var(--sp-text-soft);
+      line-height: 1.6;
+    }
+
+    .sp-anchor-nav{
+      position: sticky;
+      top: var(--sp-header-height);
+      z-index: 20;
+      padding: 10px 0 0;
+      background: linear-gradient(180deg, rgba(247,243,255,0.92), rgba(247,243,255,0.72));
+      backdrop-filter: blur(10px);
+    }
+
+    .sp-anchor-nav__inner{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .sp-anchor-link{
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--sp-line);
+      color: var(--sp-text-soft);
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .sp-anchor-link:hover,
+    .sp-anchor-link.is-active{
+      color: #fff;
+      background: linear-gradient(135deg, var(--sp-primary), var(--sp-secondary));
+      border-color: transparent;
+    }
+
+    .sp-section{
+      padding: 88px 0;
+    }
+
+    .sp-section--dark{
+      background:
+        radial-gradient(circle at top left, rgba(255, 79, 163, 0.10), transparent 18%),
+        linear-gradient(180deg, var(--sp-dark), var(--sp-dark-soft));
+      color: #fff;
+    }
+
+    .sp-section-heading{
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .sp-section-heading h2{
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .sp-section-heading p{
+      margin: 18px 0 0;
+      color: var(--sp-text-soft);
+      line-height: 1.8;
+      font-size: 1.03rem;
+    }
+
+    .sp-section-heading--light h2,
+    .sp-section-heading--light p{
+      color: #fff;
+    }
+
+    .sp-section-heading--light p{
+      color: rgba(255,255,255,0.78);
+    }
+
+    .sp-featured-service{
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+      padding: 30px;
+      border-radius: var(--sp-radius-xl);
+      background:
+        radial-gradient(circle at top right, rgba(255, 79, 163, 0.12), transparent 28%),
+        linear-gradient(180deg, #ffffff, #fbf8ff);
+      border: 1px solid rgba(111, 56, 255, 0.10);
+      box-shadow: var(--sp-shadow);
+    }
+
+    .sp-badge{
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(111, 56, 255, 0.08);
+      border: 1px solid rgba(111, 56, 255, 0.12);
+      color: var(--sp-primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .sp-service-kicker{
+      margin: 18px 0 10px;
+      color: var(--sp-secondary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+    }
+
+    .sp-featured-service h3,
+    .sp-service-card h3{
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .sp-service-copy{
+      margin: 18px 0 0;
+      color: var(--sp-text-soft);
+      line-height: 1.85;
+      font-size: 1.03rem;
+    }
+
+    .sp-feature-list,
+    .sp-mini-list{
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+    }
+
+    .sp-feature-list li,
+    .sp-mini-list li{
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: var(--sp-text);
+      line-height: 1.7;
+    }
+
+    .sp-feature-list li::before,
+    .sp-mini-list li::before{
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sp-primary), var(--sp-secondary));
+      transform: translateY(-50%);
+    }
+
+    .sp-featured-service__meta{
+      display: grid;
+      gap: 16px;
+    }
+
+    .sp-meta-card{
+      padding: 22px;
+      border-radius: var(--sp-radius-lg);
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(111, 56, 255, 0.10);
+      box-shadow: 0 14px 34px rgba(33, 20, 68, 0.06);
+    }
+
+    .sp-meta-card span{
+      display: block;
+      margin-bottom: 8px;
+      color: var(--sp-primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sp-meta-card strong{
+      display: block;
+      line-height: 1.6;
+    }
+
+    .sp-service-grid{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .sp-service-card{
+      padding: 28px;
+      border-radius: var(--sp-radius-lg);
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(111, 56, 255, 0.10);
+      box-shadow: 0 16px 40px rgba(33, 20, 68, 0.08);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .sp-service-card:hover{
+      transform: translateY(-6px);
+      border-color: rgba(111, 56, 255, 0.20);
+      box-shadow: 0 24px 56px rgba(30, 18, 63, 0.12);
+    }
+
+    .sp-service-card p:not(.sp-service-kicker){
+      margin: 16px 0 0;
+      color: var(--sp-text-soft);
+      line-height: 1.8;
+    }
+
+    .sp-inline-link{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--sp-primary);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .sp-inline-link::after{
+      content: "→";
+      transition: transform 0.2s ease;
+    }
+
+    .sp-inline-link:hover::after{
+      transform: translateX(4px);
+    }
+
+    .sp-process-grid{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .sp-process-card{
+      padding: 24px;
+      border-radius: var(--sp-radius-lg);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .sp-process-card h3{
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .sp-process-card p{
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.75;
+    }
+
+    .sp-step{
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(111, 56, 255, 0.28), rgba(255, 79, 163, 0.22));
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .sp-proof-grid{
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sp-proof-copy h2{
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .sp-proof-copy p:not(.sp-eyebrow){
+      margin: 18px 0 0;
+      color: var(--sp-text-soft);
+      line-height: 1.85;
+      font-size: 1.03rem;
+    }
+
+    .sp-proof-stats{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sp-stat-card{
+      padding: 24px;
+      border-radius: var(--sp-radius-lg);
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(111, 56, 255, 0.10);
+      box-shadow: 0 16px 40px rgba(33, 20, 68, 0.08);
+    }
+
+    .sp-stat-card strong{
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sp-stat-card span{
+      display: block;
+      color: var(--sp-text-soft);
+      line-height: 1.7;
+    }
+
+    .sp-quote{
+      margin: 34px 0 0;
+      padding: 24px 28px;
+      border-left: 4px solid var(--sp-secondary);
+      background: rgba(255, 79, 163, 0.06);
+      border-radius: 0 20px 20px 0;
+      line-height: 1.8;
+      font-size: 1.08rem;
+      color: var(--sp-text);
+    }
+
+    .sp-cta-section{
+      padding: 0 0 10px;
+    }
+
+    .sp-cta-card{
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      padding: 34px;
+      border-radius: var(--sp-radius-xl);
+      background:
+        radial-gradient(circle at top right, rgba(255, 79, 163, 0.16), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(111, 56, 255, 0.18), transparent 30%),
+        linear-gradient(135deg, #1a1330, #281b49);
+      color: #fff;
+      box-shadow: var(--sp-shadow);
+    }
+
+    .sp-cta-card h2{
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .sp-cta-card p:last-child{
+      margin: 16px 0 0;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.8;
+    }
+
+    .sp-cta-card .sp-eyebrow{
+      color: rgba(255,255,255,0.74);
+    }
+
+    .sp-cta-card .sp-btn--secondary{
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .sp-cta-card .sp-btn--secondary:hover{
+      background: rgba(255,255,255,0.08);
+    }
+
+    .site-footer{
+      background: #0b1220;
+      color: rgba(255,255,255,.78);
+      padding: 70px 0 34px;
+    }
+
+    .site-footer__container{
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 44px;
+    }
+
+    .site-footer__grid{
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .site-footer__brand{
+      margin-bottom: 12px;
+      color: #a855f7;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .site-footer__desc{
+      margin: 0;
+      max-width: 46ch;
+      color: rgba(255,255,255,.55);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .site-footer__title{
+      margin: 6px 0 12px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: rgba(255,255,255,.92);
+    }
+
+    .site-footer__links{
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .site-footer__links a{
+      font-size: 16px;
+      line-height: 1.4;
+      color: rgba(255,255,255,.55);
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .site-footer__links a:hover{
+      color: rgba(255,255,255,.88);
+      transform: translateX(2px);
+    }
+
+    .site-footer__social{
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .social-btn{
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+
+    .social-btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.10);
+      box-shadow: 0 14px 28px rgba(0,0,0,.32);
+    }
+
+    .social-btn svg{
+      width: 18px;
+      height: 18px;
+    }
+
+    .site-footer__divider{
+      margin-top: 56px;
+      height: 1px;
+      background: rgba(255,255,255,.10);
+    }
+
+    .site-footer__bottom{
+      padding-top: 26px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .site-footer__copyright{
+      margin: 0;
+      color: rgba(255,255,255,.55);
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 1100px){
+      .sp-hero__grid,
+      .sp-featured-service,
+      .sp-proof-grid,
+      .sp-cta-card{
+        grid-template-columns: 1fr;
+      }
+
+      .sp-process-grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .site-footer__grid{
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+    }
+
+    @media (max-width: 920px){
+      .nav-toggle{
+        display: flex;
+      }
+
+      .nav{
+        position: fixed;
+        inset: var(--sp-header-height) 16px auto 16px;
+        background: #fff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .nav.is-open{
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .btn--nav{
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 760px){
+      .about-banner{
+        padding: 72px 0 82px;
+      }
+
+      .about-banner__inner{
+        padding: 26px 18px;
+        border-radius: 18px;
+      }
+
+      .sp-hero,
+      .sp-section{
+        padding: 72px 0;
+      }
+
+      .sp-anchor-nav{
+        top: 72px;
+      }
+
+      .sp-anchor-nav__inner{
+        gap: 10px;
+      }
+
+      .sp-hero__title,
+      .sp-proof-copy h2,
+      .sp-section-heading h2{
+        max-width: 100%;
+      }
+
+      .sp-service-grid,
+      .sp-proof-stats,
+      .sp-process-grid{
+        grid-template-columns: 1fr;
+      }
+
+      .sp-panel-card,
+      .sp-featured-service,
+      .sp-service-card,
+      .sp-process-card,
+      .sp-stat-card,
+      .sp-cta-card{
+        padding: 22px;
+      }
+
+      .site-footer__container{
+        padding: 0 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="/Index.html" aria-label="B.A.L.M Global Home">
+        <img class="brand__logo" src="assets/BALM LOGO.png" alt="B.A.L.M Global logo" />
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <a class="nav__link" href="/Index.html">Home</a>
+        <a class="nav__link" href="/About.html">About</a>
+        <a class="nav__link" href="/Services.html" aria-current="page">Services</a>
+        <a class="nav__link" href="/testimonials.html">Testimonials</a>
+        <a class="nav__link" href="/Sponsor.html">Sponsor Partner</a>
+        <a class="btn btn--pill btn--nav btn--header-call" href="#book-call">Book a Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="services-banner" class="about-banner" aria-label="Services at BALM Global">
+    <div class="about-banner__inner">
+      <h1 class="about-banner__title">
+        Services That Help Women <span class="about-banner__grad">Lead, Grow &amp; Build Legacy</span>
+      </h1>
+
+      <p class="about-banner__subtitle">
+        Discover coaching, training, visibility, and community opportunities designed to help
+        women strengthen leadership, grow thriving businesses, and create meaningful impact.
+      </p>
+    </div>
+  </section>
+
+  <main class="services-premium">
+    <section class="sp-hero" id="services-top">
+      <div class="sp-container sp-hero__grid">
+        <div class="sp-hero__content">
+          <p class="sp-eyebrow">B.A.L.M Global Services</p>
+          <h2 class="sp-hero__title">
+            Empowering women to grow in leadership, build successful businesses, and create lasting legacy.
+          </h2>
+          <p class="sp-hero__text">
+            Through coaching, training, publishing, and leadership development opportunities,
+            we help women lead with confidence, grow their businesses, and make meaningful impact.
+          </p>
+
+          <div class="sp-hero__actions">
+            <a href="#service-catalog" class="sp-btn sp-btn--primary">Explore Services</a>
+            <a href="#book-call" class="sp-btn sp-btn--secondary">Book a Strategy Call</a>
+          </div>
+
+          <ul class="sp-trust-list" aria-label="Key benefits">
+            <li>Strategy-led growth</li>
+            <li>Leadership development</li>
+            <li>Visibility acceleration</li>
+          </ul>
+        </div>
+
+        <aside class="sp-hero__panel" aria-label="Service overview">
+          <div class="sp-panel-card">
+            <p class="sp-panel-card__label">Core Service Architecture</p>
+
+            <div class="sp-panel-stat">
+              <span class="sp-panel-stat__number">01</span>
+              <div>
+                <strong>Strategy</strong>
+                <p>Path to Profit</p>
+              </div>
+            </div>
+
+            <div class="sp-panel-stat">
+              <span class="sp-panel-stat__number">02</span>
+              <div>
+                <strong>Learning</strong>
+                <p>Master Class</p>
+              </div>
+            </div>
+
+            <div class="sp-panel-stat">
+              <span class="sp-panel-stat__number">03</span>
+              <div>
+                <strong>Community</strong>
+                <p>Ladies of Leadership</p>
+              </div>
+            </div>
+
+            <div class="sp-panel-stat">
+              <span class="sp-panel-stat__number">04</span>
+              <div>
+                <strong>Visibility</strong>
+                <p>Tour + Podcast</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="sp-anchor-nav" aria-label="Section navigation">
+      <div class="sp-container sp-anchor-nav__inner">
+        <a href="#service-catalog" class="sp-anchor-link is-active">Services</a>
+        <a href="#how-we-work" class="sp-anchor-link">Process</a>
+        <a href="#results-proof" class="sp-anchor-link">Proof</a>
+        <a href="#book-call" class="sp-anchor-link">Book</a>
+      </div>
+    </nav>
+
+    <section class="sp-section" id="service-catalog">
+      <div class="sp-container">
+        <div class="sp-section-heading">
+          <p class="sp-eyebrow">Our Services</p>
+          <h2>Support for every stage of your leadership and business journey</h2>
+          <p>
+            Explore the programs, training, and opportunities created to help women grow in confidence,
+            leadership, visibility, and business success.
+          </p>
+        </div>
+
+        <div class="sp-featured-service">
+          <div class="sp-featured-service__content">
+            <span class="sp-badge">Signature Offer</span>
+            <p class="sp-service-kicker">Business Strategy &amp; Growth</p>
+            <h3>Path to Profit</h3>
+            <p class="sp-service-copy">
+              A strategic 12-month roadmap for women entrepreneurs ready to move
+              from scattered effort to focused revenue growth. This offer is your
+              business clarity engine—designed to align your positioning, offers,
+              systems, marketing, and next-stage scale.
+            </p>
+
+            <ul class="sp-feature-list">
+              <li>12-month revenue roadmap</li>
+              <li>Offer and positioning refinement</li>
+              <li>Aligned marketing direction</li>
+              <li>Growth systems and execution clarity</li>
+            </ul>
+
+            <div class="sp-service-actions">
+              <a href="https://balmglobalpathtoprofit.com/" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn--primary">
+                Learn More
+              </a>
+              <a href="#book-call" class="sp-btn sp-btn--ghost">Talk to Our Team</a>
+            </div>
+          </div>
+
+          <div class="sp-featured-service__meta">
+            <div class="sp-meta-card">
+              <span>Best for</span>
+              <strong>Founders ready to scale with structure</strong>
+            </div>
+            <div class="sp-meta-card">
+              <span>Focus</span>
+              <strong>Revenue, strategy, systems, growth</strong>
+            </div>
+            <div class="sp-meta-card">
+              <span>Positioning</span>
+              <strong>Your flagship business growth pathway</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-service-grid">
+          <article class="sp-service-card" id="masterclass">
+            <p class="sp-service-kicker">Learning &amp; Development</p>
+            <h3>Master Class</h3>
+            <p>
+              High-impact training designed to develop confidence, leadership,
+              strategic thinking, and business excellence.
+            </p>
+            <ul class="sp-mini-list">
+              <li>Leadership growth</li>
+              <li>Confidence building</li>
+              <li>Business education</li>
+            </ul>
+            <a href="https://thisismemasterclass.com/" target="_blank" rel="noopener noreferrer" class="sp-inline-link">
+              Explore Program
+            </a>
+          </article>
+
+          <article class="sp-service-card" id="community">
+            <p class="sp-service-kicker">Community &amp; Network</p>
+            <h3>Ladies of Leadership Membership</h3>
+            <p>
+              An empowering network for ambitious women leaders who want support,
+              connection, accountability, and meaningful community.
+            </p>
+            <ul class="sp-mini-list">
+              <li>Peer support</li>
+              <li>Leadership network</li>
+              <li>Growth community</li>
+            </ul>
+            <a href="https://myladiesofleadership.com/" target="_blank" rel="noopener noreferrer" class="sp-inline-link">
+              Join Community
+            </a>
+          </article>
+
+          <article class="sp-service-card" id="tour">
+            <p class="sp-service-kicker">Visibility &amp; Influence</p>
+            <h3>Empower to Inspire Tour</h3>
+            <p>
+              A platform for women ready to amplify their message, increase
+              visibility, and connect with audiences across meaningful stages.
+            </p>
+            <ul class="sp-mini-list">
+              <li>Speaker visibility</li>
+              <li>Audience growth</li>
+              <li>Brand authority</li>
+            </ul>
+            <a href="https://empowertoinspiretour.com/" target="_blank" rel="noopener noreferrer" class="sp-inline-link">
+              Apply to Speak
+            </a>
+          </article>
+
+          <article class="sp-service-card" id="podcast">
+            <p class="sp-service-kicker">Media &amp; Thought Leadership</p>
+            <h3>Building a Leadership Mindset Podcast</h3>
+            <p>
+              A media channel that shares inspiring conversations, leadership
+              lessons, and stories from women building influence and legacy.
+            </p>
+            <ul class="sp-mini-list">
+              <li>Audience trust</li>
+              <li>Thought leadership</li>
+              <li>Brand storytelling</li>
+            </ul>
+            <a href="https://podcastify.me/balm-apply/" target="_blank" rel="noopener noreferrer" class="sp-inline-link">
+              Listen or Apply
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-section sp-section--dark" id="how-we-work">
+      <div class="sp-container">
+        <div class="sp-section-heading sp-section-heading--light">
+          <p class="sp-eyebrow">How We Work</p>
+          <h2>A thoughtful pathway for growth, clarity, and transformation</h2>
+          <p>
+            Our services are designed to meet women where they are and guide them
+            toward stronger leadership, clearer direction, and meaningful progress.
+          </p>
+        </div>
+
+        <div class="sp-process-grid">
+          <article class="sp-process-card">
+            <span class="sp-step">01</span>
+            <h3>Discover</h3>
+            <p>
+              We identify your current stage, leadership goals, business needs,
+              and the kind of support that will serve you best.
+            </p>
+          </article>
+
+          <article class="sp-process-card">
+            <span class="sp-step">02</span>
+            <h3>Guide</h3>
+            <p>
+              We help you choose the right pathway—whether that is coaching, training,
+              community, visibility, or a combination that fits your journey.
+            </p>
+          </article>
+
+          <article class="sp-process-card">
+            <span class="sp-step">03</span>
+            <h3>Grow</h3>
+            <p>
+              Through practical support and empowering experiences, you strengthen your
+              confidence, leadership, and business direction.
+            </p>
+          </article>
+
+          <article class="sp-process-card">
+            <span class="sp-step">04</span>
+            <h3>Build Legacy</h3>
+            <p>
+              You move forward with greater clarity, greater visibility, and a stronger
+              foundation for lasting impact.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-section" id="results-proof">
+      <div class="sp-container">
+        <div class="sp-proof-grid">
+          <div class="sp-proof-copy">
+            <p class="sp-eyebrow">Why Choose BALM Global</p>
+            <h2>Equipping women to lead, grow, and thrive</h2>
+            <p>
+              Our programs are designed to support women with the tools, guidance, and opportunities needed
+              to strengthen leadership, grow businesses, and create lasting impact.
+            </p>
+          </div>
+
+          <div class="sp-proof-stats" aria-label="Value highlights">
+            <div class="sp-stat-card">
+              <strong>Leadership</strong>
+              <span>Grow in confidence, purpose, and influence</span>
+            </div>
+
+            <div class="sp-stat-card">
+              <strong>Business</strong>
+              <span>Build with clarity, strategy, and direction</span>
+            </div>
+
+            <div class="sp-stat-card">
+              <strong>Visibility</strong>
+              <span>Expand your voice and increase your impact</span>
+            </div>
+
+            <div class="sp-stat-card">
+              <strong>Legacy</strong>
+              <span>Create meaningful results that last</span>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="sp-quote">
+          “We empower women to lead with confidence, grow with clarity, and build a legacy that lasts.”
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="sp-cta-section" id="book-call">
+      <div class="sp-container">
+        <div class="sp-cta-card">
+          <div class="sp-cta-card__copy">
+            <p class="sp-eyebrow">Take the Next Step</p>
+            <h2>Ready to grow your leadership, expand your impact, and build your legacy?</h2>
+            <p>
+              Discover the coaching, training, and growth opportunities designed to help women leaders
+              move forward with confidence, clarity, and purpose.
+            </p>
+          </div>
+
+          <div class="sp-cta-card__actions">
+            <a href="/Contact.html" class="sp-btn sp-btn--primary">Book a Call</a>
+            <a href="/About.html" class="sp-btn sp-btn--secondary">Learn More About Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__container">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <div class="site-footer__brand">BALM GLOBAL</div>
+          <p class="site-footer__desc">
+            Empowering women to lead, grow, and build lasting legacies through coaching, training, and community support.
+          </p>
+        </div>
+
+        <nav class="site-footer__col" aria-label="Footer quick links">
+          <h3 class="site-footer__title">Quick Links</h3>
+          <ul class="site-footer__links">
+            <li><a href="/Index.html">Home</a></li>
+            <li><a href="/About.html">About</a></li>
+            <li><a href="/Services.html">Services</a></li>
+            <li><a href="/testimonials.html">Testimonials</a></li>
+            <li><a href="/Sponsor.html">Sponsor Partner</a></li>
+            <li><a href="/Contact.html">Book a Call</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__col">
+          <h3 class="site-footer__title">Connect With Us</h3>
+
+          <div class="site-footer__social" role="list">
+            <a class="social-btn" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" role="listitem">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.2-1.5 1.5-1.5H16.7V5c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8V11H6.7v3h2.5v8h4.3z"/>
+              </svg>
+            </a>
+
+            <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" role="listitem">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm9 2h-9A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9A3.5 3.5 0 0 0 20 16.5v-9A3.5 3.5 0 0 0 16.5 4Zm-4.5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.6 6.6a.9.9 0 1 1-.9-.9.9.9 0 0 1 .9.9Z"/>
+              </svg>
+            </a>
+
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" role="listitem">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M6.94 9.01H4V20h2.94V9.01ZM5.47 4a1.72 1.72 0 1 0 0 3.44A1.72 1.72 0 0 0 5.47 4ZM20 20h-2.9v-5.62c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97V20H10.2V9.01h2.79v1.5h.04c.39-.73 1.35-1.5 2.78-1.5 2.98 0 3.53 1.96 3.53 4.51V20Z"/>
+              </svg>
+            </a>
+
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener" aria-label="X (Twitter)" role="listitem">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M18.7 3H21l-6.6 7.6L22 21h-6.2l-4.8-6.3L5.7 21H3.4l7.1-8.2L2 3h6.3l4.4 5.8L18.7 3Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__divider" aria-hidden="true"></div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copyright">
+          © <span id="footerYear">2026</span> BALM GLOBAL. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const footerYear = document.getElementById("footerYear");
+    if (footerYear) {
+      footerYear.textContent = new Date().getFullYear();
+    }
+
+    const navToggle = document.getElementById("navToggle");
+    const primaryNav = document.getElementById("primaryNav");
+
+    if (navToggle && primaryNav) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      primaryNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          primaryNav.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+  </script>
+</body>
+</html>
